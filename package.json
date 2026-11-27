@@ -1,0 +1,15 @@
+{
+  "name": "token-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A radar of pre-token DeFi protocols, ranked by the implied value of a launch, with a farm plan each.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node main.ts --input ../token-radar-01-kit/input/snapshot.json",
+    "check": "node scripts/check-gate.mjs out"
+  }
+}

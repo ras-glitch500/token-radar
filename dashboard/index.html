@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div>
+      <div class="brand"><span class="mark" aria-hidden="true"></span><h1>Token Radar</h1></div>
+      <p class="sub" style="margin:8px 0 0">Pre-token protocols, ranked by what a token would be worth if the record stayed as it is.</p>
+    </div>
+    <div class="prov" id="prov"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="leader" aria-label="Leader">
+    <div>
+      <p class="kicker">Rank 1 · highest implied value</p>
+      <h2 class="lead-name" id="lead-name">—</h2>
+      <div class="lead-cat" id="lead-cat"></div>
+      <div class="lead-val num" id="lead-val"></div>
+      <div class="lead-band" id="lead-band"></div>
+      <p class="note" id="lead-note" style="margin-top:16px;max-width:44ch"></p>
+    </div>
+    <div class="deriv" id="lead-deriv" aria-label="How the leader's value is derived"></div>
+  </section>
+
+  <div class="controls" id="controls">
+    <div class="ctl">
+      <label for="q">Find</label>
+      <input id="q" type="search" placeholder="protocol, slug, chain" autocomplete="off">
+      <label for="cat" class="hide-sm">Category</label>
+      <select id="cat"><option value="">All categories</option></select>
+      <label for="chain" class="hide-sm">Chain</label>
+      <select id="chain"><option value="">All chains</option></select>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="ctl ctl-2">
+      <label class="toggle" for="wl"><input id="wl" type="checkbox">Watchlist only</label>
+      <div class="range"><label for="risk" style="margin:0">Risk ≤</label><input id="risk" type="range" min="0" max="100" step="5" value="100"><span id="riskv" class="num">100</span></div>
+      <label for="sort">Sort</label>
+      <select id="sort">
+        <option value="value">Implied value</option>
+        <option value="riskadj">Value per unit of risk</option>
+        <option value="growth">7-day TVL growth</option>
+        <option value="tvl">TVL</option>
+        <option value="risk">Lowest risk</option>
+        <option value="age">Longest with no token</option>
+      </select>
+      <p class="legend">implied = TVL × category multiple × momentum × seasoning × breadth · click a row for its derivation and farm plan</p>
+    </div>
+  </div>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Protocol</th>
+        <th scope="col" class="hide-sm">Category</th>
+        <th scope="col" class="r">TVL</th>
+        <th scope="col" class="r hide-sm">7d</th>
+        <th scope="col" class="r hide-sm">No token</th>
+        <th scope="col" class="r">Multiple</th>
+        <th scope="col" class="r">Implied value</th>
+        <th scope="col" class="r">Risk</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>No protocol matches these filters.</div>
+
+  <footer>
+    <div id="foot-left"></div>
+    <div>Every protocol here <b>records no token</b>. That is DefiLlama's record, not proof one does not exist. Implied value is this radar's own claim, never make.fun's.</div>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Protocol detail" aria-hidden="true">
+  <div class="d-head">
+    <button class="d-close" id="dclose" aria-label="Close">×</button>
+    <p class="kicker" id="d-rank" style="margin-bottom:6px"></p>
+    <h2 class="lead-name" id="d-name" style="font-size:25px"></h2>
+    <div class="lead-cat" id="d-cat" style="margin-bottom:0"></div>
+  </div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
