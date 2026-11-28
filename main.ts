@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXPLAIN_VERSION, explainBoard } from './lib/explain.ts';
 import { boardIssue, buildRadar, dataScript, MODEL_VERSION, parseSnapshot } from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
 
@@ -53,6 +54,11 @@ if (issue !== null) {
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify(board)}\n`);
+
+// The drawer explains any row from these objects, so the page does the model's arithmetic nowhere:
+// it prints dollars the model already multiplied. board.json carries none of this.
+radar.explain_version = EXPLAIN_VERSION;
+radar.explanations = explainBoard(radar.rows);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 
 /** Copy one directory's regular files into `to`, skipping names that start with a dot. */

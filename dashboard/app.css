@@ -122,3 +122,17 @@
     .mast{flex-direction:column;align-items:flex-start;gap:10px}
     .prov{text-align:left}
   }
+  .btn{height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+  .btn:hover{border-color:var(--amber);color:var(--amber)}
+  .why-head{margin:10px 0 8px;color:var(--text);font-size:13px}
+  table.why{width:100%;border-collapse:collapse;font-size:12px}
+  table.why td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.why td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.why .why-d{color:var(--dim);max-width:34ch}
+  table.why tr.up td.num:first-of-type{color:var(--up)}
+  table.why tr.down td.num:first-of-type{color:var(--down)}
+  ul.dials{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  ul.dials li{border:1px solid var(--line);border-radius:7px;padding:8px;font-size:11px;color:var(--dim)}
+  ul.dials li b{display:block;color:var(--text);font-size:13px;margin-top:3px}
+  @media (max-width:640px){ul.dials{grid-template-columns:1fr}}
+

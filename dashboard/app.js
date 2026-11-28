@@ -126,6 +126,64 @@
     $("count").innerHTML = "<b>" + list.length + "</b> of " + rows.length + " · " + usd(list.reduce(function(a,r){ return a + r.implied_value_usd; }, 0)) + " implied";
   }
 
+  /* Why this rank: the same product, read back as dollars per step, plus what moves it by a tenth. */
+  function whyHtml(ex){
+    if (!ex) return '<p class="note">This row carries no breakdown: the page was built without one.</p>';
+    var steps = ex.steps.map(function(s){
+      var sign = s.delta_usd > 0 ? "+" : "";
+      var delta = s.key === "tvl" ? esc(usd(s.running_usd)) : sign + esc(usd(s.delta_usd));
+      return '<tr class="why-row ' + s.tone + '">' +
+        '<td>' + (s.key === "tvl" ? esc(s.label) : "× " + s.factor.toFixed(3)) + '</td>' +
+        '<td class="why-d">' + esc(s.detail) + '</td>' +
+        '<td class="r num">' + delta + '</td>' +
+        '<td class="r num">' + esc(usd(s.running_usd)) + '</td>' +
+      '</tr>';
+    }).join("");
+    var dials = (ex.sensitivity || []).map(function(d){
+      return '<li><span>' + esc(d.label) + '</span><b>' + (d.delta_usd >= 0 ? "+" : "") + esc(usd(d.delta_usd)) + '</b></li>';
+    }).join("");
+    return '' +
+      '<p class="why-head">' + esc(ex.headline) + '</p>' +
+      '<table class="why"><tbody>' + steps + '</tbody></table>' +
+      '<ul class="dials">' + dials + '</ul>' +
+      '<p class="note" style="margin:8px 0 0">' + esc(ex.reading) + '</p>';
+  }
+
+  /* The view as a spreadsheet: the rows on screen, in the order on screen, with the columns a reader
+     would sort. Built in the page so the export carries no request of its own. */
+  function csvFor(list){
+    var head = ["rank","slug","name","category","chains","tvl_usd","change_7d","age_days","multiple","implied_value_usd","risk","watchlist"];
+    var lines = [head.join(",")];
+    list.forEach(function(r){
+      var cells = [r.rank, r.slug, r.name, r.category || "", (r.chains || []).join(" | "), r.tvl_usd,
+        r.change_7d == null ? "" : r.change_7d, r.age_days == null ? "" : r.age_days, r.multiple,
+        r.implied_value_usd, r.risk.score, r.watchlist ? "yes" : "no"];
+      lines.push(cells.map(function(v){
+        var s = String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(","));
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function exportView(){
+    var list = view();
+    var blob = new Blob([csvFor(list)], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "token-radar-" + D.as_of + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    var btn = $("csv");
+    if (btn){
+      btn.textContent = "Exported " + list.length + " rows";
+      setTimeout(function(){ btn.textContent = "Export the view as CSV"; }, 1800);
+    }
+  }
+
   function open(slug){
     var r = null;
     for (var i = 0; i < rows.length; i++) if (rows[i].slug === slug) { r = rows[i]; break; }
@@ -158,6 +216,8 @@
         '= <span class="amber">' + usd(r.implied_value_usd) + '</span> implied value at launch' +
       '</div>' +
       '<p class="note" style="margin:10px 0 0">Model band ' + usd(r.band.low) + ' – ' + usd(r.band.high) + ', from the 25th to 75th percentile multiple of the benchmark category.</p>' +
+      '<h3>Why this rank</h3>' +
+      whyHtml(D.explanations ? D.explanations[slug] : null) +
       '<h3>The record</h3>' +
       '<ul class="kv">' +
         '<li><span class="k">TVL</span><span class="v">' + usd(r.tvl_usd) + '</span></li>' +
@@ -204,6 +264,7 @@
   $("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
   $("risk").addEventListener("input", function(e){ state.risk = +e.target.value; $("riskv").textContent = state.risk; render(); });
   $("wl").addEventListener("change", function(e){ state.wl = e.target.checked; e.target.closest(".toggle").classList.toggle("on", state.wl); render(); });
+  if ($("csv")) $("csv").addEventListener("click", exportView);
 
 
   function syncSticky(){ document.documentElement.style.setProperty("--ctl-h", document.getElementById("controls").offsetHeight + "px"); }
