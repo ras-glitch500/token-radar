@@ -1,4 +1,8 @@
-# Token Radar
+# token-radar
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/ras-glitch500/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/ras-glitch500/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A radar of DeFi protocols whose token does not exist yet, ranked by what a launch would be worth, with a
 farm plan for each. Built for make.fun's `token-radar-01` bounty, against the competition's sealed
@@ -99,3 +103,8 @@ The snapshot is a record, not proof: a protocol can carry a token DefiLlama does
 category's peer multiple is a median of a small sample. The implied value is this radar's own claim,
 never make.fun's, and the band is there to say so. Costs in the farm plans are estimates for a
 typical week on each chain.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
+
